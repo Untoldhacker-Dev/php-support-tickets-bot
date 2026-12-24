@@ -9,10 +9,10 @@ It runs in a simple PHP environment, including shared, storage or domain hosting
 ## Features
 
 ### One-click setup
-Set the webhook to: https://domain/?/index.php?token=BOT_TOKEN&admin=ADMIN_ID&setup=1
+Set the webhook to: https://domain/?/index.php?token=BOT_TOKEN
 
-### Set the support group with /setGroup
-No hardcoded group ID.
+### Set the support group in the code
+Hardcoded group ID.
 
 ### User welcome
 `/start` explains how to get support.
@@ -59,18 +59,17 @@ Use `/close` in the private chat (user) or inside the topic (admin).
 ## Installation
 
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy its token.
-2. Get your numeric Telegram user ID (from [@userinfobot](https://t.me/userinfobot)).
+2. Get your numeric Telegram user ID (from [@userinfobot](https://t.me/userinfobot)) and write it in the code.
 3. Upload `index.php` to a folder such as `public_html/support/` using your file manager.
 4. Open this URL once in a browser:
 
    ```
-   https://<domain>/<your-folder>/index.php?token=<BOT_TOKEN>&admin=<ADMIN_ID>&setup=1
+   https://<domain>/<your-folder>/index.php?token=<BOT_TOKEN>
    ```
 
 5. Send `/start` to your bot.
 6. Create a group and enable **Topics**.
 7. Add the bot as an admin with adequate permission.
-8. Send `/setGroup` in the group. Turn off "Remain anonymous" for yourself first.
 
 To run it locally, `php -S localhost:8000` serves the file, but Telegram needs a public HTTPS address (use a tunnel e.g. cloudflared or ngrok).
 
@@ -85,36 +84,6 @@ To run it locally, `php -S localhost:8000` serves the file, but Telegram needs a
 | `/tickets` | Admin | Private chat or group |
 | `/del ID` | Admin | Private chat or group |
 
-## Security
-
-- Webhook requests are verified with Telegram's secret token header.
-- Data is kept in `data/` as guarded `.php` files that do not reveal content when opened. An `.htaccess` rule also blocks the folder on Apache.
-- The token is part of the URL, so it can appear in server access logs and browser history. Keep those private. If the token leaks, revoke it in BotFather and run setup again.
-- Never commit your token, setup URL or `data/` folder. Add `data/` to `.gitignore`.
-
-## Notes
-
-- One admin (the `admin` URL value). To change it, run setup again with the new ID.
-- Changing the support group closes existing tickets. Users get a new one on their next message.
-- Each token has its own data file, so a new token starts with no tickets and needs `/setGroup` again.
-- An old `tickets.json` is not imported. Delete it from the server.
-- Some free hosts put a browser check in front of pages, which blocks Telegram webhooks.
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `Forbidden` or no replies | Run the setup URL again |
-| `/setGroup` ignored | Check the admin ID and turn off anonymous mode |
-| Topic not created | Check that Topics is on and the bot has Manage Topics |
-| Data folder is not writable | Set the folder permission to 755 (or 775) |
-
-## Project structure
-
-```
-index.php       The whole bot
-data/           Created at setup, not committed
-```
 
 ## License
 
